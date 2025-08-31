@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Barışmaya Davet</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        button {
+            padding: 15px 35px;
+            margin: 10px;
+            font-size: 18px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        #evet {
+            background-color: #ff6f61;
+            color: white;
+        }
+
+        #evet:hover {
+            transform: scale(1.1);
+        }
+
+        #hayir {
+            background-color: #ccc;
+            color: #666;
+            cursor: not-allowed;
+        }
+
+        /* Konfeti için stiller */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #fff;
+            opacity: 0.8;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <h1>Benimle barışır mısın? 💖</h1>
+    <div>
+        <button id="evet">Evet</button>
+        <button id="hayir" disabled>Hayır</button>
+    </div>
+
+    <script>
+        const evetBtn = document.getElementById("evet");
+
+        evetBtn.addEventListener("click", () => {
+            alert("tamam o zaman konusup herşeyi duzeltelim olur muu seni seviyorum");
+
+            // Konfeti oluştur
+            for (let i = 0; i < 50; i++) {
+                let confetti = document.createElement("div");
+                confetti.classList.add("confetti");
+                confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 70%)`;
+                confetti.style.left = Math.random() * window.innerWidth + "px";
+                confetti.style.animationDuration = (Math.random() * 2 + 3) + "s";
+                confetti.style.width = confetti.style.height = Math.random()*8 + 5 + "px";
+                document.body.appendChild(confetti);
+
+                // 3 saniye sonra kaldır
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
